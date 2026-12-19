@@ -1,12 +1,20 @@
+import { useEffect } from 'react';
 import { CampusView } from './components/CampusView';
 import { Dashboard } from './components/Dashboard';
 import { Header } from './components/Header';
 import { SidePanel } from './components/SidePanel';
 import { Ticker } from './components/Ticker';
+import { saveNotices } from './game/noticeStorage';
 import { useGame } from './hooks/useGame';
 
 export default function App() {
   const { state, actions } = useGame();
+
+  // 速報が増えたときだけ保存する（nextTickerId はお知らせ追加のたびに増える）。
+  // 別タブで開いた /notices.html がこの内容を読み取り、自動で更新される。
+  useEffect(() => {
+    saveNotices(state.ticker, state.schoolName);
+  }, [state.nextTickerId, state.schoolName]);
 
   return (
     <div className="min-h-screen text-slate-800">

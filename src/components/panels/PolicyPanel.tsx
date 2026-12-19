@@ -35,7 +35,7 @@ export function PolicyPanel({ state, actions }: { state: GameState; actions: Gam
               <Gauge size={17} strokeWidth={2.4} />
             </span>
             <div>
-              <p className="text-sm font-extrabold text-slate-800">校風：管理 ⇔ 自由</p>
+              <p className="text-sm font-extrabold text-slate-800">校風：自由 ⇔ 管理</p>
               <p className="text-[11px] font-semibold text-slate-500">現在：{styleLabel}</p>
             </div>
           </div>
@@ -45,8 +45,8 @@ export function PolicyPanel({ state, actions }: { state: GameState; actions: Gam
         </div>
 
         <div className="mt-3 flex items-center justify-between text-[11px] font-extrabold">
-          <span className="text-rose-500">管理・詰め込み</span>
           <span className="text-emerald-600">自由・探究</span>
+          <span className="text-rose-500">管理・詰め込み</span>
         </div>
         <input
           type="range"
@@ -56,14 +56,14 @@ export function PolicyPanel({ state, actions }: { state: GameState; actions: Gam
           value={strictness}
           onChange={(event) => actions.setPolicy('strictness', Number(event.target.value))}
           className="range-pop mt-1.5"
-          aria-label="管理・詰め込みと自由・探究のバランス"
+          aria-label="自由・探究と管理・詰め込みのバランス"
         />
         <p className="mt-2 text-[11px] font-medium leading-relaxed text-slate-500">
           {strictness <= 35
             ? '自主性を重んじ、探究や行事を重視します。メンタルは回復しやすく、評判も伸びやすい方針です。'
             : strictness >= 65
               ? '規律と反復演習を重視します。学力と進度は伸びやすい一方、メンタルは下がりやすくなります。'
-              : '管理と自主性のバランスを取ります。状況に応じて左右に動かしましょう。'}
+              : '自由と管理のバランスを取ります。左へ動かすと自由寄り、右へ動かすと管理寄りになります。'}
         </p>
       </div>
 
@@ -94,7 +94,7 @@ export function PolicyPanel({ state, actions }: { state: GameState; actions: Gam
           step={5}
           value={advanced}
           onChange={(event) => actions.setPolicy('advanced', Number(event.target.value))}
-          className="range-pop mt-1.5"
+          className="range-pop range-pop-advanced mt-1.5"
           aria-label="先取り学習の強度"
         />
         <p className="mt-2 text-[11px] font-medium leading-relaxed text-slate-500">

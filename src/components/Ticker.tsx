@@ -1,24 +1,6 @@
-import {
-  ClipboardList,
-  Megaphone,
-  Sparkles,
-  TrendingUp,
-  TriangleAlert,
-  Trophy,
-  Wallet,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import type { TickerItem, TickerTone } from '../game/types';
-
-const TONE_META: Record<TickerTone, { label: string; icon: LucideIcon; pill: string; text: string }> = {
-  info: { label: 'お知らせ', icon: Megaphone, pill: 'bg-slate-100 text-slate-600', text: 'text-slate-700' },
-  good: { label: 'ニュース', icon: Sparkles, pill: 'bg-emerald-100 text-emerald-700', text: 'text-emerald-800' },
-  growth: { label: '成長', icon: TrendingUp, pill: 'bg-sky-100 text-sky-700', text: 'text-sky-800' },
-  warn: { label: '注意', icon: TriangleAlert, pill: 'bg-rose-100 text-rose-600', text: 'text-rose-700' },
-  exam: { label: '模試', icon: ClipboardList, pill: 'bg-indigo-100 text-indigo-700', text: 'text-indigo-800' },
-  milestone: { label: '目標達成', icon: Trophy, pill: 'bg-amber-100 text-amber-700', text: 'text-amber-800' },
-  money: { label: '収支', icon: Wallet, pill: 'bg-teal-100 text-teal-700', text: 'text-teal-800' },
-};
+import { ExternalLink, Megaphone } from 'lucide-react';
+import type { TickerItem } from '../game/types';
+import { TONE_META } from './noticeTone';
 
 function TickerSequence({ items, hidden = false }: { items: TickerItem[]; hidden?: boolean }) {
   return (
@@ -60,7 +42,8 @@ export function Ticker({ items }: { items: TickerItem[] }) {
           <span className="hidden sm:inline">速報ティッカー</span>
           <span className="sm:hidden">速報</span>
         </div>
-        <div className="ticker-viewport relative flex-1 overflow-hidden py-2">
+
+        <div className="ticker-viewport relative min-w-0 flex-1 overflow-hidden py-2">
           {visible.length > 0 ? (
             <div key={signature} className="ticker-track" style={{ animationDuration: `${duration}s` }}>
               <TickerSequence items={visible} />
@@ -70,6 +53,18 @@ export function Ticker({ items }: { items: TickerItem[] }) {
             <p className="px-4 text-xs font-semibold text-slate-500">お知らせはまだありません。</p>
           )}
         </div>
+
+        <a
+          href="/notices.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="お知らせを別タブで開く"
+          aria-label="お知らせを別タブで開く"
+          className="relative z-10 flex shrink-0 items-center gap-1.5 border-l border-slate-100 bg-white px-2.5 text-[11px] font-extrabold text-indigo-600 transition hover:bg-indigo-50 sm:px-3"
+        >
+          <ExternalLink size={14} strokeWidth={2.6} />
+          <span className="hidden sm:inline">お知らせ一覧</span>
+        </a>
       </div>
     </div>
   );

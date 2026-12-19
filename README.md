@@ -30,7 +30,7 @@ npm run preview
 
 ## Vercel へのデプロイ
 
-GitHub にリポジトリを push し、Vercel で Import します。Vite プロジェクトとして自動検出されます。
+GitHub にリポジトリを push し、Vercel で Import します。Vite プロジェクトとして自動検出されます。連携後は `main` ブランチへの push をきっかけに、本番環境へ自動でデプロイされます。
 
 - Framework Preset: `Vite`
 - Build Command: `npm run build`
@@ -43,13 +43,14 @@ GitHub にリポジトリを push し、Vercel で Import します。Vite プ�
 
 - 時間は自動で進みます（1年 = 12か月、各月4週）。ヘッダーの「一時停止 / 1x / 2x / 4x」で速度を変えられます。
 - 右の「経営メニュー」から、いつでも次の操作ができます。
-  - **方針**: 管理・詰め込み ⇔ 自由・探究、先取り学習の強度
+  - **方針**: 自由・探究 ⇔ 管理・詰め込み、先取り学習の強度
   - **設備**: 校舎・図書室・自習室・ICT環境・グラウンド・冷暖房の強化
   - **教員**: 採用と質の強化
   - **広報**: 説明会・SNS広報・地域イベント
   - **目標**: マイルストーンの達成状況
 - 全国模試は毎年7月と1月の第4週に実施されます。初回の模試までは偏差値は「―（観測不明）」です。
 - 毎年4月に進級と入学が起こり、学年が順次埋まっていきます。
+- 速報ティッカーの「お知らせ一覧」から、お知らせを別タブ（`/notices.html`）で開けます。別タブのお知らせは、ゲームの進行に合わせて自動で更新されます。
 
 ## ディレクトリ構成
 
@@ -63,16 +64,22 @@ src/
     milestones.ts   マイルストーン定義
     format.ts       金額・数値の表示フォーマット
     people.ts       キャンパスに登場する生徒・先生とコメント
+    noticeStorage.ts お知らせの LocalStorage 保存・読み込み
   hooks/
     useGame.ts      リアルタイム進行とアクション（LocalStorage セーブの拡張ポイントを記載）
   components/
     Header.tsx / Ticker.tsx / CampusView.tsx / SidePanel.tsx
     Dashboard.tsx / GradeCard.tsx / Charts.tsx
     facilityVisuals.tsx
+    noticeTone.ts    お知らせ種別の表示設定
     panels/         方針・設備・教員・広報・目標の各パネル
+  notices/
+    NoticesPage.tsx お知らせ一覧の別タブページ
+    main.tsx        お知らせページのエントリー
   App.tsx
   main.tsx
   index.css
+notices.html        お知らせ一覧ページの HTML
 ```
 
 ## 将来の拡張ポイント
